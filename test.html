@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front-end & Server-side Integration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .demo-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .response-area {
+            background: #fff;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 100px;
+            margin-top: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .php-example {
+            background: #4a5568;
+            color: #cbd5e0;
+        }
+
+        .ajax-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .ajax-demo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .error {
+            color: #e53e3e;
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: #38a169;
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Front-end & Server-side Integration</h1>
+        
+        <!-- HTML Structure Demo -->
+        <div class="demo-section">
+            <h2>1. HTML Structure & CSS Styling</h2>
+            <p>This page demonstrates the integration of HTML for structure, CSS for styling, JavaScript for interactivity, and PHP for server-side processing.</p>
+            
+
+        </div>
+
+        <!-- JavaScript Interaction Demo -->
+        <div class="demo-section">
+            <h2>2. JavaScript Client-side Interaction</h2>
+            
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+            
+            <button onclick="validateForm()">Validate Form (JS)</button>
+            <button onclick="simulateServerRequest()">Simulate Server Request</button>
+            
+            <div id="jsResponse" class="response-area"></div>
+            
+
+        </div>
+
+        <!-- AJAX Integration Demo -->
+        <div class="demo-section">
+            <h2>3. AJAX Integration (Frontend ↔ Backend)</h2>
+            
+            <div class="ajax-demo">
+                <div>
+                    <h3>Send Data to Server</h3>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" rows="3" placeholder="Enter your message"></textarea>
+                    </div>
+                    <button onclick="sendToServer()">Send via AJAX</button>
+                    <div class="loading" id="loading">Sending...</div>
+                </div>
+                
+                <div>
+                    <h3>Server Response</h3>
+                    <div id="serverResponse" class="response-area">Server response will appear here...</div>
+                </div>
+            </div>
+            
+
+        </div>
+
+        <!-- PHP Server-side Demo -->
+        <div class="demo-section">
+            <h2>4. PHP Server-side Processing</h2>
+            <p>Below is an example of how PHP would process the data sent from the frontend:</p>
+            
+
+        </div>
+
+        <!-- Integration Flow Demo -->
+        <div class="demo-section">
+            <h2>5. Complete Integration Flow</h2>
+            
+            <div class="form-group">
+                <label for="userData">User Data (JSON):</label>
+                <textarea id="userData" rows="4">{"name": "John Doe", "age": 30, "city": "New York"}</textarea>
+            </div>
+            
+            <button onclick="processCompleteFlow()">Process Complete Flow</button>
+            
+            <div id="flowResponse" class="response-area"></div>
+            
+
+        </div>
+    </div>
+
+    <script>
+        // JavaScript functions for the demo
+        
+        function validateForm() {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            
+            if (!username || !email) {
+                showResponse('❌ Please fill in all fields!', 'error');
+                return false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showResponse('❌ Please enter a valid email address!', 'error');
+                return false;
+            }
+            
+            showResponse('✅ Form validation passed! Ready to submit.', 'success');
+            return true;
+        }
+        
+        function simulateServerRequest() {
+            const responseDiv = document.getElementById('jsResponse');
+            responseDiv.innerHTML = 'Loading...';
+            
+            // Simulate server delay
+            setTimeout(() => {
+                const mockResponse = {
+                    status: 'success',
+                    message: 'Data processed successfully',
+                    timestamp: new Date().toISOString(),
+                    data: {
+                        username: document.getElementById('username').value || 'guest',
+                        email: document.getElementById('email').value || 'no-email'
+                    }
+                };
+                
+                responseDiv.innerHTML = JSON.stringify(mockResponse, null, 2);
+                responseDiv.className = 'response-area success';
+            }, 1500);
+        }
+        
+        function sendToServer() {
+            const message = document.getElementById('message').value;
+            const loading = document.getElementById('loading');
+            const responseDiv = document.getElementById('serverResponse');
+            
+            if (!message.trim()) {
+                responseDiv.innerHTML = 'Please enter a message!';
+                responseDiv.className = 'response-area error';
+                return;
+            }
+            
+            loading.style.display = 'block';
+            responseDiv.innerHTML = 'Sending to server...';
+            
+            // Simulate AJAX request to PHP backend
+            setTimeout(() => {
+                const mockPhpResponse = {
+                    status: 'success',
+                    message: 'Data received and processed by PHP server',
+                    received_data: message,
+                    timestamp: new Date().toISOString(),
+                    server_info: {
+                        php_version: '8.1.0',
+                        server_time: new Date().toLocaleString(),
+                        request_method: 'POST'
+                    },
+                    processed_data: {
+                        word_count: message.split(' ').length,
+                        character_count: message.length,
+                        reversed: message.split('').reverse().join('')
+                    }
+                };
+                
+                loading.style.display = 'none';
+                responseDiv.innerHTML = JSON.stringify(mockPhpResponse, null, 2);
+                responseDiv.className = 'response-area success';
+            }, 2000);
+        }
+        
+        function processCompleteFlow() {
+            const userData = document.getElementById('userData').value;
+            const responseDiv = document.getElementById('flowResponse');
+            
+            // Step 1: Client-side validation
+            try {
+                const parsedData = JSON.parse(userData);
+                
+                // Step 2: Simulate server processing
+                responseDiv.innerHTML = 'Processing through complete integration flow...\n\n';
+                
+                setTimeout(() => {
+                    const processedResponse = {
+                        integration_flow: {
+                            step1: 'HTML form captured user input',
+                            step2: 'CSS provided visual styling',
+                            step3: 'JavaScript validated JSON format',
+                            step4: 'AJAX sent data to PHP server',
+                            step5: 'PHP processed and validated data',
+                            step6: 'Response sent back to frontend',
+                            step7: 'JavaScript updated the UI'
+                        },
+                        original_data: parsedData,
+                        server_processing: {
+                            validation_passed: true,
+                            timestamp: new Date().toISOString(),
+                            processing_time: '0.045 seconds'
+                        },
+                        result: 'Complete frontend-backend integration successful!'
+                    };
+                    
+                    responseDiv.innerHTML = JSON.stringify(processedResponse, null, 2);
+                    responseDiv.className = 'response-area success';
+                }, 1500);
+                
+            } catch (e) {
+                showFlowResponse('❌ Invalid JSON format! Please check your syntax.', 'error');
+            }
+        }
+        
+        function showResponse(message, type) {
+            const responseDiv = document.getElementById('jsResponse');
+            responseDiv.innerHTML = message;
+            responseDiv.className = `response-area ${type}`;
+        }
+        
+        function showFlowResponse(message, type) {
+            const responseDiv = document.getElementById('flowResponse');
+            responseDiv.innerHTML = message;
+            responseDiv.className = `response-area ${type}`;
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add focus effects to inputs
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
